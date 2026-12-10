@@ -1,71 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Hack Prank - Fake Hacked Computer Animation</title>
-<meta name="description" content="Make people believe that their computer had been hacked, opening this website on their device in full screen. Sit back and watch their reaction.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="Hack Prank">
-<meta property="og:type" content="">
-<meta property="og:url" content="">
-<meta property="og:image" content="">
-<link rel="manifest" href="site.webmanifest">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="main.css">
-<meta name="theme-color" content="#00ff00">
+<title>Uh oh...</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #0f0; font-family: "Courier New", monospace; min-height: 100vh; overflow: hidden; }
+  canvas { position: fixed; inset: 0; opacity: .35; }
+  main { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 16px; }
+  .skull { font-size: 96px; }
+  h1 { font-size: 2rem; margin: 12px 0; animation: glitch .3s infinite; }
+  #log { width: 100%; max-width: 420px; text-align: left; white-space: pre-wrap; line-height: 1.6; min-height: 11em; }
+  #bar { width: 100%; max-width: 420px; height: 14px; border: 1px solid #0f0; margin-top: 16px; }
+  #fill { height: 100%; width: 0; background: #0f0; }
+  #reveal { display: none; position: fixed; inset: 0; background: #fff; color: #111; font-family: system-ui, sans-serif; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; gap: 16px; }
+  #reveal h2 { font-size: 2.4rem; }
+  button { font: inherit; padding: 12px 24px; border-radius: 8px; border: 0; background: #111; color: #fff; }
+  @keyframes glitch {
+    0%, 100% { text-shadow: 2px 0 #f00, -2px 0 #00f; transform: translate(0); }
+    50% { text-shadow: -3px 0 #f00, 3px 0 #00f; transform: translate(2px, -1px); }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+</style>
 </head>
 <body>
-<table id='bodika'>
-<tbody>
-<tr>
-<td>
-<div id='intable'>
-	<div id="tsparticles"></div>
-	<div id="grids">
-		<div>
-			<div id="skull" class="glitch"></div>
-		</div>
-		<div>
-			<div id="titleChars"></div>
-		</div>
-		<div>
-			<div id="introChars"></div>
-		</div>
-	</div>
-	<div id="toggleSettings">
-	<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 21.589 21.589" xml:space="preserve"> <g> <path d="M18.622,8.371l-0.545-1.295c0,0,1.268-2.861,1.156-2.971l-1.679-1.639c-0.116-0.113-2.978,1.193-2.978,1.193l-1.32-0.533   c0,0-1.166-2.9-1.326-2.9H9.561c-0.165,0-1.244,2.906-1.244,2.906L6.999,3.667c0,0-2.922-1.242-3.034-1.131L2.289,4.177   C2.173,4.29,3.507,7.093,3.507,7.093L2.962,8.386c0,0-2.962,1.141-2.962,1.295v2.322c0,0.162,2.969,1.219,2.969,1.219l0.545,1.291   c0,0-1.268,2.859-1.157,2.969l1.678,1.643c0.114,0.111,2.977-1.195,2.977-1.195l1.321,0.535c0,0,1.166,2.898,1.327,2.898h2.369   c0.164,0,1.244-2.906,1.244-2.906l1.322-0.535c0,0,2.916,1.242,3.029,1.133l1.678-1.641c0.117-0.115-1.22-2.916-1.22-2.916   l0.544-1.293c0,0,2.963-1.143,2.963-1.299v-2.32C21.59,9.425,18.622,8.371,18.622,8.371z M14.256,10.794   c0,1.867-1.553,3.387-3.461,3.387c-1.906,0-3.461-1.52-3.461-3.387s1.555-3.385,3.461-3.385   C12.704,7.41,14.256,8.927,14.256,10.794z"></path> </g> </svg>
-	</div>
-	<div id="welcome" style="left: 60px; top: 70px;">
-		<div id="welcomeTop" onmousedown='mydragg.startMoving(this.parentElement,"bodika",event);' onmouseup='mydragg.stopMoving("bodika");'>
-			<strong>Hack Prank - Settings</strong>
-			<span id="close" title="Hide intro">&times;</span>
-			<span id="dock" title="Move out the way"> - </span>
-		</div>
-		<div id="intro">
-			<p>Make people believe that their computer had been hacked, opening this website on their device in full screen. Sit back and watch their reaction.</p>
-			<div id="settings">
-				<div id="glitchToggle"><span class="label">Glitch: </span> <strong id="glithcOnOff">Turn Off</strong></div>
-				<span class="label">Image: </span> 
-				<div id="skullSelect">
-					<div data-skull="skull0">&times;</div><div data-skull="skull1" class="active">&#128002;</div><div data-skull="skull2">&#9760;</div><div data-skull="skull3">&#128128;</div><div data-skull="skull5">&#128369;</div><div data-skull="skull4">&#128121;</div><div data-skull="skull6">&#128520;</div><div data-skull="skull7">&#129313;</div>
-				</div><br>
-				<span class="label">Title: </span><input spellcheck="false" type="text" id="titleInput" value="Hello there!" /><br>
-				<span class="label">Text: </span>
-	<textarea cols="20" id="introText" rows="4" spellcheck="false">We've taken over 
-your computer. 
-Your files have 
-been encrypted.</textarea><br>
-				<span class="label">Color: </span> 
-				<span id="colors"><span data-color="0F0" class="active"></span><span data-color="FFF"></span><span data-color="999"></span><span data-color="9bf"></span><span data-color="4CF"></span><span data-color="BA3"></span><span data-color="B61"></span><span data-color="D00"></span> </span>
-				<div id="fullScreenToggle"><span class="label">Screen: </span> <strong id="fullScreenOnOff">Full Screen (F11)</strong></div>				
-			</div>
-		</div>
-	</div>
+<canvas id="rain"></canvas>
+<main>
+  <div class="skull">&#128128;</div>
+  <h1>YOU'VE BEEN HACKED</h1>
+  <div id="log"></div>
+  <div id="bar"><div id="fill"></div></div>
+</main>
+
+<div id="reveal">
+  <h2>&#128514; GOTCHA!</h2>
+  <p>It's a prank. Nothing was hacked, and this page didn't touch your files.</p>
+  <p><strong>Lesson:</strong> check where a QR code goes before you open it.</p>
+  <button onclick="location.reload()">Replay</button>
 </div>
-</td>
-</tr>
-</tbody>
-</table>
-<script src="jquery.js"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-26K8GJ1NDC"></script>
-<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-26K8GJ1NDC');</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"dfd58167171a419d81fcc715472679d3","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script>
+  // Matrix-style background
+  const c = document.getElementById('rain'), x = c.getContext('2d');
+  let drops = [];
+  function size() {
+    c.width = innerWidth; c.height = innerHeight;
+    drops = Array(Math.ceil(c.width / 14)).fill(0).map(() => Math.random() * c.height / 14);
+  }
+  addEventListener('resize', size); size();
+  const rain = setInterval(() => {
+    x.fillStyle = 'rgba(0,0,0,.08)'; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = '#0f0'; x.font = '14px monospace';
+    drops.forEach((y, i) => {
+      x.fillText(Math.random() < .5 ? '0' : '1', i * 14, y * 14);
+      drops[i] = y * 14 > c.height && Math.random() > .975 ? 0 : y + 1;
+    });
+  }, 50);
+
+  // Fake "attack" messages, then the reveal
+  const lines = ['> Connecting to device...', '> Access granted', '> Reading embarrassing selfies...', '> Judging your search history...', '> Uploading memes to your grandma...'];
+  lines.forEach((line, i) => setTimeout(() => {
+    document.getElementById('log').textContent += line + '\n';
+    document.getElementById('fill').style.width = (i + 1) / lines.length * 100 + '%';
+  }, 800 + i * 1200));
+
+  setTimeout(() => {
+    clearInterval(rain);
+    document.getElementById('reveal').style.display = 'flex';
+  }, 8000);
+</script>
 </body>
 </html>
